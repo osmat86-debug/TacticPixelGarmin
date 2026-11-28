@@ -6,14 +6,25 @@
 
 ## Автоматична збірка через GitHub Actions
 
-При кожному `push` у `main` (або ручному запуску **Actions → Build Garmin Watchface (.prg) → Run workflow**) автоматично збирається готовий файл `TacticPixel-fenix6pro.prg`:
+При кожному `push` у `main` (або ручному запуску **Actions → Build Garmin Watchface (.prg & .iq) → Run workflow**) автоматично збираються два артефакти:
 
-1. Відкрийте вкладку **Actions** у цьому репозиторії.
-2. Оберіть останній успішний запуск **Build Garmin Watchface (.prg)**.
-3. У розділі **Artifacts** завантажте архів `TacticPixel-fenix6pro` і розпакуйте `.prg`.
+- **`TacticPixel-fenix6pro-prg`** (`TacticPixel-fenix6pro.prg`) — для швидкого встановлення по USB у `GARMIN/APPS/`.
+- **`TacticPixel-ConnectIQ-iq`** (`TacticPixel.iq`) — релізний пакет для завантаження в **Garmin Connect IQ Store** (або як приватний **Beta App**).
 
-> Якщо створити тег формату `v1.0.0`, файл `.prg` також автоматично прикріпиться до **GitHub Release**.
-> За бажанням можна додати свій ключ розробника у *Settings → Secrets and variables → Actions* як `GARMIN_DEVELOPER_KEY_B64` (base64-вміст `developer_key.der`); без нього використовується тимчасовий ключ, якого достатньо для встановлення по USB.
+> Якщо створити тег формату `v1.0.0`, обидва файли (`.prg` та `.iq`) автоматично прикріпляться до **GitHub Release**.
+
+### Публікація в Garmin Connect IQ (або Beta App для себе)
+
+1. Один раз згенеруйте власний постійний ключ розробника (збережіть `developer_key.der` надійно, не додавайте його в git):
+   ```bash
+   openssl genrsa -out developer_key.pem 4096
+   openssl pkcs8 -topk8 -inform PEM -outform DER -in developer_key.pem -out developer_key.der -nocrypt
+   base64 -w 0 developer_key.der
+   ```
+2. У GitHub-репозиторії відкрийте **Settings → Secrets and variables → Actions → New repository secret**, створіть секрет `GARMIN_DEVELOPER_KEY_B64` і вставте туди base64-рядок.
+3. Запустіть workflow ще раз і завантажте артефакт **`TacticPixel-ConnectIQ-iq`**.
+4. Відкрийте [Connect IQ Developer Dashboard](https://apps.garmin.com/developer/dashboard) → **Upload an App** → завантажте `TacticPixel.iq` і додайте скріншот `preview_fenix6pro.png`.
+   - Щоб встановити циферблат **лише собі через телефон без модерації**, позначте його як **Beta App**.
 
 ## Встановлення на годинник
 

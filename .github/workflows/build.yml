@@ -1,4 +1,4 @@
-name: Build Garmin Watchface (.prg)
+name: Build Garmin Watchface (.prg & .iq)
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       device:
-        description: "Garmin device ID"
+        description: "Garmin device ID for .prg sideload build"
         required: false
         default: "fenix6pro"
 
@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   build:
-    name: Build TacticPixel (${{ inputs.device || 'fenix6pro' }})
+    name: Build TacticPixel (${{ inputs.device || 'fenix6pro' }} + .iq)
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/matco/connectiq-tester@sha256:64958e8fd2925d0c4986d72a9aa9d8e2101297a881354aab0118be2f1dc22105
@@ -41,10 +41,10 @@ jobs:
             openssl genrsa -out /tmp/developer_key.pem 4096
             openssl pkcs8 -topk8 -inform PEM -outform DER \
               -in /tmp/developer_key.pem -out /tmp/developer_key.der -nocrypt
-            echo "Generated temporary signing key for sideload build"
+            echo "::warning::GARMIN_DEVELOPER_KEY_B64 secret is not set; using a temporary signing key (OK for USB .prg sideload, set secret before uploading .iq to Connect IQ Store)."
           fi
 
-      - name: Compile .prg with monkeyc
+      - name: Compile .prg (USB sideload)
         env:
           HOME: /root
           DEVICE: ${{ inputs.device || 'fenix6pro' }}
@@ -58,15 +58,37 @@ jobs:
             -w -l 2 -O 2
           ls -lh "bin/TacticPixel-${DEVICE}.prg"
 
+      - name: Export .iq (Connect IQ Store / Beta App)
+        env:
+          HOME: /root
+        run: |
+          mkdir -p bin
+          /connectiq/bin/monkeyc \
+            -e \
+            -f monkey.jungle \
+            -o "bin/TacticPixel.iq" \
+            -y /tmp/developer_key.der \
+            -r -w -l 2 -O 2
+          ls -lh "bin/TacticPixel.iq"
+
       - name: Upload .prg artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TacticPixel-${{ inputs.device || 'fenix6pro' }}
+          name: TacticPixel-${{ inputs.device || 'fenix6pro' }}-prg
           path: bin/TacticPixel-*.prg
+          retention-days: 30
+
+      - name: Upload .iq artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TacticPixel-ConnectIQ-iq
+          path: bin/TacticPixel.iq
           retention-days: 30
 
       - name: Publish GitHub Release (on tag v*)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: bin/TacticPixel-*.prg
+          files: |
+            bin/TacticPixel-*.prg
+            bin/TacticPixel.iq

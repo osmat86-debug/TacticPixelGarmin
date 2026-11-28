@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
-    <iq:application id="7a3c1e52-9b64-4d1f-8e2a-5c0f6d3b9a17" type="watchface" name="@Strings.AppName" entry="TacticPixelApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0">
+    <iq:application id="7a3c1e52-9b64-4d1f-8e2a-5c0f6d3b9a17" type="watchface" name="@Strings.AppName" entry="TacticPixelApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0" version="1.0.0">
         <iq:products>
             <iq:product id="fenix6pro"/>
         </iq:products>
