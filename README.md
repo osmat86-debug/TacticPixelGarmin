@@ -1,14 +1,14 @@
-# Tactic Pixel 2 — Garmin fenix 6 Pro
+# Tactic Pixel 2 — Garmin fenix 6X Pro Solar / 6X Pro / 6 Pro
 
-![Preview](preview_fenix6pro.png)
+![Preview](preview_fenix6xpro.png)
 
-Перенесено з циферблата Amazfit Stratos (320×320) на Garmin **fenix 6 Pro** (260×260 MIP).
+Перенесено з циферблата Amazfit Stratos (320×320) на **Garmin fenix 6X Pro / 6X Pro Solar** (280×280 MIP, ID: `fenix6xpro`) із підтримкою **fenix 6 Pro** (260×260 MIP, ID: `fenix6pro`).
 
 ## Автоматична збірка через GitHub Actions
 
 При кожному `push` у `main` (або ручному запуску **Actions → Build Garmin Watchface (.prg & .iq) → Run workflow**) автоматично збираються два артефакти:
 
-- **`TacticPixel-fenix6pro-prg`** (`TacticPixel-fenix6pro.prg`) — для швидкого встановлення по USB у `GARMIN/APPS/`.
+- **`TacticPixel-fenix6xpro-prg`** (`TacticPixel-fenix6xpro.prg`) — для швидкого встановлення по USB у `GARMIN/APPS/` на **fenix 6X Pro / 6X Pro Solar**.
 - **`TacticPixel-ConnectIQ-iq`** (`TacticPixel.iq`) — релізний пакет для завантаження в **Garmin Connect IQ Store** (або як приватний **Beta App**).
 
 > Якщо створити тег формату `v1.0.0`, обидва файли (`.prg` та `.iq`) автоматично прикріпляться до **GitHub Release**.

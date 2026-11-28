@@ -1,0 +1,11 @@
+<drawables>
+    <!-- 280x280 background for fenix 6X Pro / fenix 6X Pro Solar -->
+    <bitmap id="Background" filename="background.png" dithering="none">
+        <palette disableTransparency="true">
+            <color>000000</color>
+            <color>555555</color>
+            <color>AAAAAA</color>
+            <color>FFFFFF</color>
+        </palette>
+    </bitmap>
+</drawables>

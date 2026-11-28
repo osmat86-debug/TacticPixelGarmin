@@ -115,7 +115,8 @@ class TacticPixelView extends WatchUi.WatchFace {
     }
 
     private function small(dc as Graphics.Dc, str as String, x as Number, y as Number, align as Number) as Void {
-        drawDots(dc, str, X(x), X(y), align, SC, SG, SADV);
+        var adv = (_w >= 280) ? 17 : SADV;
+        drawDots(dc, str, X(x), X(y), align, SC, SG, adv);
     }
 
     // ---------- main draw ----------
@@ -146,9 +147,10 @@ class TacticPixelView extends WatchUi.WatchFace {
         var hour = clock.hour;
         if (!settings.is24Hour) { hour = hour % 12; if (hour == 0) { hour = 12; } }
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        var bc = ((7 * _w) / 320.0 + 0.5).toNumber();   // 6 px dots on 260
-        drawDots(dc, hour.format("%02d"), X(56), X(146), 0, bc, 1, X(108) - X(56));
-        drawDots(dc, clock.min.format("%02d"), X(171), X(146), 0, bc, 1, X(223) - X(171));
+        var bc = ((7 * _w) / 320.0 + 0.5).toNumber();   // 6 px dots on 260/280
+        var bgap = (_w >= 280) ? 2 : 1;
+        drawDots(dc, hour.format("%02d"), X(56), X(146), 0, bc, bgap, X(108) - X(56));
+        drawDots(dc, clock.min.format("%02d"), X(171), X(146), 0, bc, bgap, X(223) - X(171));
         var cx = _w / 2 - 3;
         dc.fillRectangle(cx, X(154) + 1, 6, 6);
         dc.fillRectangle(cx, X(171) + 1, 6, 6);
@@ -165,9 +167,10 @@ class TacticPixelView extends WatchUi.WatchFace {
 
         // week blocks: Monday = 1 block ... Sunday = 7
         var wd = (dow == 1) ? 7 : dow - 1;
+        var bw = X(16);
         for (var i = 0; i < 7; i++) {
             dc.setColor(i < wd ? Graphics.COLOR_WHITE : Graphics.COLOR_DK_GRAY, Graphics.COLOR_TRANSPARENT);
-            dc.fillRectangle(X(93 + WEEK_BLOCKS[i]), X(114), 13, 6);
+            dc.fillRectangle(X(93 + WEEK_BLOCKS[i]), X(114), bw, 6);
         }
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
 

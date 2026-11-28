@@ -10,14 +10,14 @@ on:
       device:
         description: "Garmin device ID for .prg sideload build"
         required: false
-        default: "fenix6pro"
+        default: "fenix6xpro"
 
 permissions:
   contents: write
 
 jobs:
   build:
-    name: Build TacticPixel (${{ inputs.device || 'fenix6pro' }} + .iq)
+    name: Build TacticPixel (${{ inputs.device || 'fenix6xpro' }} + .iq)
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/matco/connectiq-tester@sha256:64958e8fd2925d0c4986d72a9aa9d8e2101297a881354aab0118be2f1dc22105
@@ -47,7 +47,7 @@ jobs:
       - name: Compile .prg (USB sideload)
         env:
           HOME: /root
-          DEVICE: ${{ inputs.device || 'fenix6pro' }}
+          DEVICE: ${{ inputs.device || 'fenix6xpro' }}
         run: |
           mkdir -p bin
           /connectiq/bin/monkeyc \
@@ -74,7 +74,7 @@ jobs:
       - name: Upload .prg artifact
         uses: actions/upload-artifact@v4
         with:
-          name: TacticPixel-${{ inputs.device || 'fenix6pro' }}-prg
+          name: TacticPixel-${{ inputs.device || 'fenix6xpro' }}-prg
           path: bin/TacticPixel-*.prg
           retention-days: 30
 
