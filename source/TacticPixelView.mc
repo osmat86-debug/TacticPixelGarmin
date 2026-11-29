@@ -194,25 +194,39 @@ class TacticPixelView extends WatchUi.WatchFace {
     private function smallFit(dc as Graphics.Dc, str as String, vx as Number, vy as Number, align as Number, maxWVirtual as Number) as Void {
         var chars = str.toCharArray();
         var maxW = X(maxWVirtual);
-        var baseAdv = (_w >= 280) ? 17 : SADV;
         var cell = SC;
         var gap = SG;
-        var adv = baseAdv;
+        var adv = SADV;
+        var boxH = 14;
 
-        if (textWidth(chars, cell, gap, adv) > maxW) {
-            cell = 2; gap = 0; adv = 12;
+        if (_w >= 390) {
+            cell = 3; gap = 1; adv = 23; boxH = 20;
             if (textWidth(chars, cell, gap, adv) > maxW) {
-                cell = 2; gap = 0; adv = 11;
+                cell = 3; gap = 0; adv = 18;
                 if (textWidth(chars, cell, gap, adv) > maxW) {
-                    cell = 1; gap = 1; adv = 10;
+                    cell = 2; gap = 1; adv = 17;
                     if (textWidth(chars, cell, gap, adv) > maxW) {
-                        cell = 1; gap = 0; adv = 6;
+                        cell = 2; gap = 0; adv = 12;
+                    }
+                }
+            }
+        } else {
+            adv = (_w >= 280) ? 17 : ((_w <= 240) ? 14 : SADV);
+            if (textWidth(chars, cell, gap, adv) > maxW) {
+                cell = 2; gap = 0; adv = 12;
+                if (textWidth(chars, cell, gap, adv) > maxW) {
+                    cell = 2; gap = 0; adv = 11;
+                    if (textWidth(chars, cell, gap, adv) > maxW) {
+                        cell = 1; gap = 1; adv = 10;
+                        if (textWidth(chars, cell, gap, adv) > maxW) {
+                            cell = 1; gap = 0; adv = 6;
+                        }
                     }
                 }
             }
         }
         var h = 5 * (cell + gap) - gap;
-        var dy = (14 - h) / 2;
+        var dy = (boxH - h) / 2;
         drawDots(dc, str, X(vx), X(vy) + dy, align, cell, gap, adv);
     }
 
@@ -249,22 +263,25 @@ class TacticPixelView extends WatchUi.WatchFace {
     }
 
     private function drawBadge(dc as Graphics.Dc, label as String, cx as Number, cy as Number, filled as Boolean) as Void {
+        var sc = (_w >= 390) ? 2 : 1;
         var chars = label.toCharArray();
-        var tw = microWidth(chars, 1);
-        var bw = tw + 8;
-        if (bw < 20) { bw = 20; }
-        var bh = 11;
+        var tw = microWidth(chars, sc);
+        var bw = tw + 6 * sc;
+        var minBw = 20 * sc;
+        if (bw < minBw) { bw = minBw; }
+        var bh = (sc == 2) ? 18 : 11;
         var bx = cx - bw / 2;
         var by = cy - bh / 2;
+        var ty = cy - (5 * sc) / 2;
         if (filled) {
             dc.setColor(_accentColor, Graphics.COLOR_TRANSPARENT);
-            dc.fillRoundedRectangle(bx, by, bw, bh, 2);
+            dc.fillRoundedRectangle(bx, by, bw, bh, 2 * sc);
             dc.setColor(_bgColor, Graphics.COLOR_TRANSPARENT);
-            drawMicro(dc, label, cx, cy - 2, 2, 1);
+            drawMicro(dc, label, cx, ty, 2, sc);
         } else {
             dc.setColor(_fgColor, Graphics.COLOR_TRANSPARENT);
-            dc.drawRoundedRectangle(bx, by, bw, bh, 2);
-            drawMicro(dc, label, cx, cy - 2, 2, 1);
+            dc.drawRoundedRectangle(bx, by, bw, bh, 2 * sc);
+            drawMicro(dc, label, cx, ty, 2, sc);
         }
     }
 
@@ -275,7 +292,7 @@ class TacticPixelView extends WatchUi.WatchFace {
         dc.setColor(_fgColor, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(px, py, r);
         dc.setColor(_bgColor, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
+        dc.setPenWidth((_w >= 390) ? 3 : 2);
         var d = r / 2;
         dc.drawLine(px - d, py - d, px + d, py + d);
         dc.drawLine(px - d, py + d, px + d, py - d);
@@ -283,6 +300,9 @@ class TacticPixelView extends WatchUi.WatchFace {
     }
 
     private function drawChrome(dc as Graphics.Dc, settings as System.DeviceSettings) as Void {
+        var sc = (_w >= 390) ? 2 : 1;
+        var lineH = (_w >= 390) ? 3 : 2;
+
         // 4 corner screws
         drawScrew(dc, 50, 68);
         drawScrew(dc, 270, 68);
@@ -292,23 +312,23 @@ class TacticPixelView extends WatchUi.WatchFace {
         // Date header labels adapting to selected date format
         dc.setColor(_fgColor, Graphics.COLOR_TRANSPARENT);
         if (_dateFormat == 0) {
-            drawMicro(dc, "MONTH  DATE", X(127), X(64), 2, 1);
+            drawMicro(dc, "MONTH  DATE", X(127), X(64), 2, sc);
         } else if (_dateFormat == 3) {
-            drawMicro(dc, "YY/MM/DD", X(127), X(64), 2, 1);
+            drawMicro(dc, "YY/MM/DD", X(127), X(64), 2, sc);
         } else {
-            drawMicro(dc, "DATE  MONTH", X(127), X(64), 2, 1);
+            drawMicro(dc, "DATE  MONTH", X(127), X(64), 2, sc);
         }
-        drawMicro(dc, "WEEK DAY", X(218), X(64), 2, 1);
+        drawMicro(dc, "WEEK DAY", X(218), X(64), 2, sc);
 
         // Horizontal divider lines
         dc.setColor(_dimColor, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(X(18), X(132), X(284), 2);
-        dc.fillRectangle(X(18), X(199), X(284), 2);
+        dc.fillRectangle(X(18), X(132), X(284), lineH);
+        dc.fillRectangle(X(18), X(199), X(284), lineH);
 
         // Notification icon 'N' (highlights when notifications > 0)
         var hasNotif = settings.notificationCount > 0;
         dc.setColor(hasNotif ? _accentColor : _dimColor, Graphics.COLOR_TRANSPARENT);
-        drawMicro(dc, "N", X(31), X(145), 2, 2);
+        drawMicro(dc, "N", X(31), X(145), 2, 2 * sc);
 
         // 24H / 12H badge
         drawBadge(dc, settings.is24Hour ? "24H" : "12H", X(31), X(169), true);
@@ -318,18 +338,41 @@ class TacticPixelView extends WatchUi.WatchFace {
         var tx = X(301);
         var ty1 = X(147);
         var ty2 = X(185);
-        dc.fillPolygon([[tx, ty1], [tx - 3, ty1 + 4], [tx + 3, ty1 + 4]]);
-        dc.fillPolygon([[tx, ty2 + 4], [tx - 3, ty2], [tx + 3, ty2]]);
+        var tw = 3 * sc;
+        var th = 4 * sc;
+        dc.fillPolygon([[tx, ty1], [tx - tw, ty1 + th], [tx + tw, ty1 + th]]);
+        dc.fillPolygon([[tx, ty2 + th], [tx - tw, ty2], [tx + tw, ty2]]);
     }
 
     // ---------- main draw ----------
     function onUpdate(dc as Graphics.Dc) as Void {
+        var settings = System.getDeviceSettings();
+        var clock = System.getClockTime();
+        var hour = clock.hour;
+        if (!settings.is24Hour) { hour = hour % 12; if (hour == 0) { hour = 12; } }
+
+        // AMOLED burn-in safe Always-On Display (only on AMOLED watches when asleep)
+        if (!_awake && settings has :requiresBurnInProtection && settings.requiresBurnInProtection) {
+            dc.setColor(_fgColor, Graphics.COLOR_BLACK);
+            dc.clear();
+            var shift = (clock.min % 5) - 2;
+            var aodColor = (_fgColor == 0x000000) ? Graphics.COLOR_WHITE : _fgColor;
+            dc.setColor(aodColor, Graphics.COLOR_TRANSPARENT);
+            var bcAod = ((6 * _w) / 320.0 + 0.5).toNumber();
+            var bgapAod = (_w >= 390) ? 3 : 2;
+            drawDots(dc, hour.format("%02d"), X(56) + shift, X(146) + shift, 0, bcAod, bgapAod, X(108) - X(56));
+            drawDots(dc, clock.min.format("%02d"), X(171) + shift, X(146) + shift, 0, bcAod, bgapAod, X(223) - X(171));
+            var cxAod = _w / 2 - bcAod / 2 + shift;
+            dc.fillRectangle(cxAod, X(154) + shift, bcAod, bcAod);
+            dc.fillRectangle(cxAod, X(171) + shift, bcAod, bcAod);
+            return;
+        }
+
         dc.setColor(_fgColor, _bgColor);
         dc.clear();
 
         var act = ActivityMonitor.getInfo();
         var stats = System.getSystemStats();
-        var settings = System.getDeviceSettings();
 
         drawChrome(dc, settings);
 
@@ -346,18 +389,15 @@ class TacticPixelView extends WatchUi.WatchFace {
         drawStripes(dc, BOT, blit);
 
         // --- time ---
-        var clock = System.getClockTime();
-        var hour = clock.hour;
-        if (!settings.is24Hour) { hour = hour % 12; if (hour == 0) { hour = 12; } }
         dc.setColor(_fgColor, Graphics.COLOR_TRANSPARENT);
         var bc = ((7 * _w) / 320.0 + 0.5).toNumber();
-        var bgap = (_w >= 280) ? 2 : 1;
+        var bgap = (_w >= 390) ? 3 : ((_w >= 280) ? 2 : 1);
         drawDots(dc, hour.format("%02d"), X(56), X(146), 0, bc, bgap, X(108) - X(56));
         drawDots(dc, clock.min.format("%02d"), X(171), X(146), 0, bc, bgap, X(223) - X(171));
-        var cx = _w / 2 - 3;
+        var cx = _w / 2 - bc / 2;
         dc.setColor(_accentColor, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(cx, X(154) + 1, 6, 6);
-        dc.fillRectangle(cx, X(171) + 1, 6, 6);
+        dc.fillRectangle(cx, X(154) + 1, bc, bc);
+        dc.fillRectangle(cx, X(171) + 1, bc, bc);
         dc.setColor(_fgColor, Graphics.COLOR_TRANSPARENT);
         if (_awake) {
             smallFit(dc, clock.sec.format("%02d"), 273, 160, 0, 38);
@@ -385,9 +425,10 @@ class TacticPixelView extends WatchUi.WatchFace {
         // week blocks: Monday = 1 block ... Sunday = 7 (strictly inside x=106..214)
         var wd = (dow == 1) ? 7 : dow - 1;
         var bw = X(12);
+        var wh = (_w >= 390) ? 9 : 6;
         for (var i = 0; i < 7; i++) {
             dc.setColor(i < wd ? _accentColor : _dimColor, Graphics.COLOR_TRANSPARENT);
-            dc.fillRectangle(X(106 + i * 16), X(114), bw, 6);
+            dc.fillRectangle(X(106 + i * 16), X(114), bw, wh);
         }
 
         // --- 6 configurable data slots: [bx, by, vx, vy, align, maxWVirtual] ---
@@ -414,11 +455,12 @@ class TacticPixelView extends WatchUi.WatchFace {
     }
 
     private function drawStripes(dc as Graphics.Dc, rows as Array<Array<Number> >, lit as Number) as Void {
+        var sh = (_w >= 390) ? 3 : 2;
         for (var i = 0; i < rows.size(); i++) {
             var r = rows[i] as Array<Number>;
             dc.setColor(i < lit ? _accentColor : _dimColor, Graphics.COLOR_TRANSPARENT);
             var x0 = X(r[1]);
-            dc.fillRectangle(x0, X(r[0]), X(r[2]) - x0 + 1, 2);
+            dc.fillRectangle(x0, X(r[0]), X(r[2]) - x0 + 1, sh);
         }
     }
 
