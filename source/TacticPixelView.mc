@@ -381,7 +381,7 @@ class TacticPixelView extends WatchUi.WatchFace {
     }
 
     private function drawSlot(dc as Graphics.Dc, fieldId as Number, act as ActivityMonitor.Info,
-                              stats as System.SystemStats, settings as System.DeviceSettings,
+                              stats as System.Stats, settings as System.DeviceSettings,
                               cfg as Array<Number>) as Void {
         if (fieldId == 20) { return; } // Off
         var pair = getFieldData(fieldId, act, stats, settings);
@@ -406,7 +406,7 @@ class TacticPixelView extends WatchUi.WatchFace {
     // ---------- 20 Garmin data field providers ----------
     // Returns [badgeLabel, valueString]
     private function getFieldData(id as Number, act as ActivityMonitor.Info,
-                                  stats as System.SystemStats, settings as System.DeviceSettings) as Array<String> {
+                                  stats as System.Stats, settings as System.DeviceSettings) as Array<String> {
         if (id == 0) {
             return ["WT", getTemperature(settings)];
         } else if (id == 1) {
@@ -621,7 +621,7 @@ class TacticPixelView extends WatchUi.WatchFace {
         return "--";
     }
 
-    private function getSolarIntensity(stats as System.SystemStats) as String {
+    private function getSolarIntensity(stats as System.Stats) as String {
         if (stats has :solarIntensity && stats.solarIntensity != null) {
             var sol = (stats.solarIntensity as Numeric).toNumber();
             if (sol < 0) { sol = 0; }
