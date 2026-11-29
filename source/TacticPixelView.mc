@@ -371,34 +371,27 @@ class TacticPixelView extends WatchUi.WatchFace {
             dc.fillRectangle(X(93 + WEEK_BLOCKS[i]), X(114), bw, 6);
         }
 
-        // --- 6 configurable data slots ---
-        // Slot 1: Top Left (badge above value, value right-aligned)
-        drawSlot(dc, _slots[0], act, stats, settings, 56, 91, 82, 108, 1, true);
-        // Slot 2: Top Right (badge above value, value right-aligned)
-        drawSlot(dc, _slots[1], act, stats, settings, 263, 91, 290, 109, 1, true);
-        // Slot 3: Mid Left (badge left of value, value left-aligned)
-        drawSlot(dc, _slots[2], act, stats, settings, 55, 219, 76, 213, 0, true);
-        // Slot 4: Mid Right (badge left of value, value left-aligned)
-        drawSlot(dc, _slots[3], act, stats, settings, 166, 219, 190, 213, 0, true);
-        // Slot 5: Bottom Left (badge left of value, value left-aligned)
-        drawSlot(dc, _slots[4], act, stats, settings, 78, 249, 98, 243, 0, true);
-        // Slot 6: Bottom Right (badge left of value, value left-aligned)
-        drawSlot(dc, _slots[5], act, stats, settings, 164, 249, 184, 243, 0, true);
+        // --- 6 configurable data slots: [bx, by, vx, vy, align] ---
+        drawSlot(dc, _slots[0], act, stats, settings, [56, 91, 82, 108, 1]);
+        drawSlot(dc, _slots[1], act, stats, settings, [263, 91, 290, 109, 1]);
+        drawSlot(dc, _slots[2], act, stats, settings, [55, 219, 76, 213, 0]);
+        drawSlot(dc, _slots[3], act, stats, settings, [166, 219, 190, 213, 0]);
+        drawSlot(dc, _slots[4], act, stats, settings, [78, 249, 98, 243, 0]);
+        drawSlot(dc, _slots[5], act, stats, settings, [164, 249, 184, 243, 0]);
     }
 
     private function drawSlot(dc as Graphics.Dc, fieldId as Number, act as ActivityMonitor.Info,
                               stats as System.SystemStats, settings as System.DeviceSettings,
-                              bx as Number, by as Number, vx as Number, vy as Number,
-                              align as Number, filledBadge as Boolean) as Void {
+                              cfg as Array<Number>) as Void {
         if (fieldId == 20) { return; } // Off
         var pair = getFieldData(fieldId, act, stats, settings);
         var label = pair[0] as String;
         var val = pair[1] as String;
         if (label.length() > 0) {
-            drawBadge(dc, label, X(bx), X(by), filledBadge);
+            drawBadge(dc, label, X(cfg[0]), X(cfg[1]), true);
         }
         dc.setColor(_fgColor, Graphics.COLOR_TRANSPARENT);
-        small(dc, val, vx, vy, align);
+        small(dc, val, cfg[2], cfg[3], cfg[4]);
     }
 
     private function drawStripes(dc as Graphics.Dc, rows as Array<Array<Number> >, lit as Number) as Void {
