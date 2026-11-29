@@ -1,12 +1,3 @@
 <drawables>
     <bitmap id="LauncherIcon" filename="launcher_icon.png"/>
-    <!-- 4-color palette keeps the 260x260 background at ~17 KB of RAM -->
-    <bitmap id="Background" filename="background.png" dithering="none">
-        <palette disableTransparency="true">
-            <color>000000</color>
-            <color>555555</color>
-            <color>AAAAAA</color>
-            <color>FFFFFF</color>
-        </palette>
-    </bitmap>
 </drawables>

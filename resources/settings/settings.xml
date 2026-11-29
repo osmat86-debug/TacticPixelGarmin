@@ -1,0 +1,207 @@
+<settings>
+    <setting propertyKey="@Properties.BgColor" title="@Strings.SetBgColor">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.ColBlack</listEntry>
+            <listEntry value="16777215">@Strings.ColWhite</listEntry>
+            <listEntry value="85">@Strings.ColDkBlue</listEntry>
+            <listEntry value="21760">@Strings.ColDkGreen</listEntry>
+            <listEntry value="5592405">@Strings.ColDkGray</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.FgColor" title="@Strings.SetFgColor">
+        <settingConfig type="list">
+            <listEntry value="16777215">@Strings.ColWhite</listEntry>
+            <listEntry value="0">@Strings.ColBlack</listEntry>
+            <listEntry value="65280">@Strings.ColGreen</listEntry>
+            <listEntry value="16733440">@Strings.ColOrange</listEntry>
+            <listEntry value="43775">@Strings.ColBlue</listEntry>
+            <listEntry value="16776960">@Strings.ColYellow</listEntry>
+            <listEntry value="16711680">@Strings.ColRed</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.AccentColor" title="@Strings.SetAccentColor">
+        <settingConfig type="list">
+            <listEntry value="16777215">@Strings.ColWhite</listEntry>
+            <listEntry value="0">@Strings.ColBlack</listEntry>
+            <listEntry value="65280">@Strings.ColGreen</listEntry>
+            <listEntry value="16733440">@Strings.ColOrange</listEntry>
+            <listEntry value="43775">@Strings.ColBlue</listEntry>
+            <listEntry value="16776960">@Strings.ColYellow</listEntry>
+            <listEntry value="16711680">@Strings.ColRed</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.DateFormat" title="@Strings.SetDateFormat">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.DateMMDD</listEntry>
+            <listEntry value="1">@Strings.DateDDMM</listEntry>
+            <listEntry value="2">@Strings.DateDDMMDot</listEntry>
+            <listEntry value="3">@Strings.DateYYMMDD</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.PressureUnit" title="@Strings.SetPressureUnit">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.PressHpa</listEntry>
+            <listEntry value="1">@Strings.PressMmhg</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.Slot1" title="@Strings.SetSlot1">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FldWeather</listEntry>
+            <listEntry value="1">@Strings.FldHr</listEntry>
+            <listEntry value="2">@Strings.FldDist</listEntry>
+            <listEntry value="3">@Strings.FldSteps</listEntry>
+            <listEntry value="4">@Strings.FldBat</listEntry>
+            <listEntry value="5">@Strings.FldCal</listEntry>
+            <listEntry value="6">@Strings.FldPress</listEntry>
+            <listEntry value="7">@Strings.FldAlt</listEntry>
+            <listEntry value="8">@Strings.FldSun</listEntry>
+            <listEntry value="9">@Strings.FldSpo2</listEntry>
+            <listEntry value="10">@Strings.FldVo2</listEntry>
+            <listEntry value="11">@Strings.FldBodyBat</listEntry>
+            <listEntry value="12">@Strings.FldStress</listEntry>
+            <listEntry value="13">@Strings.FldSolar</listEntry>
+            <listEntry value="14">@Strings.FldFloors</listEntry>
+            <listEntry value="15">@Strings.FldActiveMin</listEntry>
+            <listEntry value="16">@Strings.FldResp</listEntry>
+            <listEntry value="17">@Strings.FldNotif</listEntry>
+            <listEntry value="18">@Strings.FldBatDays</listEntry>
+            <listEntry value="19">@Strings.FldRhr</listEntry>
+            <listEntry value="20">@Strings.FldOff</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.Slot2" title="@Strings.SetSlot2">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FldWeather</listEntry>
+            <listEntry value="1">@Strings.FldHr</listEntry>
+            <listEntry value="2">@Strings.FldDist</listEntry>
+            <listEntry value="3">@Strings.FldSteps</listEntry>
+            <listEntry value="4">@Strings.FldBat</listEntry>
+            <listEntry value="5">@Strings.FldCal</listEntry>
+            <listEntry value="6">@Strings.FldPress</listEntry>
+            <listEntry value="7">@Strings.FldAlt</listEntry>
+            <listEntry value="8">@Strings.FldSun</listEntry>
+            <listEntry value="9">@Strings.FldSpo2</listEntry>
+            <listEntry value="10">@Strings.FldVo2</listEntry>
+            <listEntry value="11">@Strings.FldBodyBat</listEntry>
+            <listEntry value="12">@Strings.FldStress</listEntry>
+            <listEntry value="13">@Strings.FldSolar</listEntry>
+            <listEntry value="14">@Strings.FldFloors</listEntry>
+            <listEntry value="15">@Strings.FldActiveMin</listEntry>
+            <listEntry value="16">@Strings.FldResp</listEntry>
+            <listEntry value="17">@Strings.FldNotif</listEntry>
+            <listEntry value="18">@Strings.FldBatDays</listEntry>
+            <listEntry value="19">@Strings.FldRhr</listEntry>
+            <listEntry value="20">@Strings.FldOff</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.Slot3" title="@Strings.SetSlot3">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FldWeather</listEntry>
+            <listEntry value="1">@Strings.FldHr</listEntry>
+            <listEntry value="2">@Strings.FldDist</listEntry>
+            <listEntry value="3">@Strings.FldSteps</listEntry>
+            <listEntry value="4">@Strings.FldBat</listEntry>
+            <listEntry value="5">@Strings.FldCal</listEntry>
+            <listEntry value="6">@Strings.FldPress</listEntry>
+            <listEntry value="7">@Strings.FldAlt</listEntry>
+            <listEntry value="8">@Strings.FldSun</listEntry>
+            <listEntry value="9">@Strings.FldSpo2</listEntry>
+            <listEntry value="10">@Strings.FldVo2</listEntry>
+            <listEntry value="11">@Strings.FldBodyBat</listEntry>
+            <listEntry value="12">@Strings.FldStress</listEntry>
+            <listEntry value="13">@Strings.FldSolar</listEntry>
+            <listEntry value="14">@Strings.FldFloors</listEntry>
+            <listEntry value="15">@Strings.FldActiveMin</listEntry>
+            <listEntry value="16">@Strings.FldResp</listEntry>
+            <listEntry value="17">@Strings.FldNotif</listEntry>
+            <listEntry value="18">@Strings.FldBatDays</listEntry>
+            <listEntry value="19">@Strings.FldRhr</listEntry>
+            <listEntry value="20">@Strings.FldOff</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.Slot4" title="@Strings.SetSlot4">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FldWeather</listEntry>
+            <listEntry value="1">@Strings.FldHr</listEntry>
+            <listEntry value="2">@Strings.FldDist</listEntry>
+            <listEntry value="3">@Strings.FldSteps</listEntry>
+            <listEntry value="4">@Strings.FldBat</listEntry>
+            <listEntry value="5">@Strings.FldCal</listEntry>
+            <listEntry value="6">@Strings.FldPress</listEntry>
+            <listEntry value="7">@Strings.FldAlt</listEntry>
+            <listEntry value="8">@Strings.FldSun</listEntry>
+            <listEntry value="9">@Strings.FldSpo2</listEntry>
+            <listEntry value="10">@Strings.FldVo2</listEntry>
+            <listEntry value="11">@Strings.FldBodyBat</listEntry>
+            <listEntry value="12">@Strings.FldStress</listEntry>
+            <listEntry value="13">@Strings.FldSolar</listEntry>
+            <listEntry value="14">@Strings.FldFloors</listEntry>
+            <listEntry value="15">@Strings.FldActiveMin</listEntry>
+            <listEntry value="16">@Strings.FldResp</listEntry>
+            <listEntry value="17">@Strings.FldNotif</listEntry>
+            <listEntry value="18">@Strings.FldBatDays</listEntry>
+            <listEntry value="19">@Strings.FldRhr</listEntry>
+            <listEntry value="20">@Strings.FldOff</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.Slot5" title="@Strings.SetSlot5">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FldWeather</listEntry>
+            <listEntry value="1">@Strings.FldHr</listEntry>
+            <listEntry value="2">@Strings.FldDist</listEntry>
+            <listEntry value="3">@Strings.FldSteps</listEntry>
+            <listEntry value="4">@Strings.FldBat</listEntry>
+            <listEntry value="5">@Strings.FldCal</listEntry>
+            <listEntry value="6">@Strings.FldPress</listEntry>
+            <listEntry value="7">@Strings.FldAlt</listEntry>
+            <listEntry value="8">@Strings.FldSun</listEntry>
+            <listEntry value="9">@Strings.FldSpo2</listEntry>
+            <listEntry value="10">@Strings.FldVo2</listEntry>
+            <listEntry value="11">@Strings.FldBodyBat</listEntry>
+            <listEntry value="12">@Strings.FldStress</listEntry>
+            <listEntry value="13">@Strings.FldSolar</listEntry>
+            <listEntry value="14">@Strings.FldFloors</listEntry>
+            <listEntry value="15">@Strings.FldActiveMin</listEntry>
+            <listEntry value="16">@Strings.FldResp</listEntry>
+            <listEntry value="17">@Strings.FldNotif</listEntry>
+            <listEntry value="18">@Strings.FldBatDays</listEntry>
+            <listEntry value="19">@Strings.FldRhr</listEntry>
+            <listEntry value="20">@Strings.FldOff</listEntry>
+        </settingConfig>
+    </setting>
+
+    <setting propertyKey="@Properties.Slot6" title="@Strings.SetSlot6">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.FldWeather</listEntry>
+            <listEntry value="1">@Strings.FldHr</listEntry>
+            <listEntry value="2">@Strings.FldDist</listEntry>
+            <listEntry value="3">@Strings.FldSteps</listEntry>
+            <listEntry value="4">@Strings.FldBat</listEntry>
+            <listEntry value="5">@Strings.FldCal</listEntry>
+            <listEntry value="6">@Strings.FldPress</listEntry>
+            <listEntry value="7">@Strings.FldAlt</listEntry>
+            <listEntry value="8">@Strings.FldSun</listEntry>
+            <listEntry value="9">@Strings.FldSpo2</listEntry>
+            <listEntry value="10">@Strings.FldVo2</listEntry>
+            <listEntry value="11">@Strings.FldBodyBat</listEntry>
+            <listEntry value="12">@Strings.FldStress</listEntry>
+            <listEntry value="13">@Strings.FldSolar</listEntry>
+            <listEntry value="14">@Strings.FldFloors</listEntry>
+            <listEntry value="15">@Strings.FldActiveMin</listEntry>
+            <listEntry value="16">@Strings.FldResp</listEntry>
+            <listEntry value="17">@Strings.FldNotif</listEntry>
+            <listEntry value="18">@Strings.FldBatDays</listEntry>
+            <listEntry value="19">@Strings.FldRhr</listEntry>
+            <listEntry value="20">@Strings.FldOff</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

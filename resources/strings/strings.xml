@@ -1,3 +1,61 @@
 <strings>
     <string id="AppName">Tactic Pixel 2</string>
+
+    <!-- Setting Titles -->
+    <string id="SetBgColor">Background Color</string>
+    <string id="SetFgColor">Main Text Color</string>
+    <string id="SetAccentColor">Accent / Bars Color</string>
+    <string id="SetDateFormat">Date Format</string>
+    <string id="SetPressureUnit">Pressure Units</string>
+    <string id="SetSlot1">Field 1 (Top Left)</string>
+    <string id="SetSlot2">Field 2 (Top Right)</string>
+    <string id="SetSlot3">Field 3 (Mid Left)</string>
+    <string id="SetSlot4">Field 4 (Mid Right)</string>
+    <string id="SetSlot5">Field 5 (Bottom Left)</string>
+    <string id="SetSlot6">Field 6 (Bottom Right)</string>
+
+    <!-- Colors -->
+    <string id="ColBlack">Black</string>
+    <string id="ColWhite">White</string>
+    <string id="ColDkBlue">Dark Blue</string>
+    <string id="ColDkGreen">Tactical Green (Dark)</string>
+    <string id="ColDkGray">Dark Gray</string>
+    <string id="ColGreen">Tactical Green</string>
+    <string id="ColOrange">Orange</string>
+    <string id="ColBlue">Sky Blue</string>
+    <string id="ColYellow">Yellow</string>
+    <string id="ColRed">Red</string>
+
+    <!-- Date Formats -->
+    <string id="DateMMDD">MM/DD (05/13)</string>
+    <string id="DateDDMM">DD/MM (13/05)</string>
+    <string id="DateDDMMDot">DD.MM (13.05)</string>
+    <string id="DateYYMMDD">YY/MM/DD (26/05/13)</string>
+
+    <!-- Pressure Units -->
+    <string id="PressHpa">hPa / mbar</string>
+    <string id="PressMmhg">mmHg</string>
+
+    <!-- Data Fields -->
+    <string id="FldWeather">Weather Temperature (WT)</string>
+    <string id="FldHr">Heart Rate (HR)</string>
+    <string id="FldDist">Distance (DIS)</string>
+    <string id="FldSteps">Steps (STEPS)</string>
+    <string id="FldBat">Battery % (PW)</string>
+    <string id="FldCal">Calories (CKL)</string>
+    <string id="FldPress">Barometric Pressure (BAR)</string>
+    <string id="FldAlt">Altitude / Elevation (ALT)</string>
+    <string id="FldSun">Next Sun Event: Sunrise / Sunset (SR/SS)</string>
+    <string id="FldSpo2">Pulse Ox / SpO2 % (O2)</string>
+    <string id="FldVo2">VO2 Max (VO2)</string>
+    <string id="FldBodyBat">Body Battery (BB)</string>
+    <string id="FldStress">Stress Level (STR)</string>
+    <string id="FldSolar">Solar Intensity % (SOL)</string>
+    <string id="FldFloors">Floors Climbed (FLR)</string>
+    <string id="FldActiveMin">Active Minutes / Week (ACT)</string>
+    <string id="FldResp">Respiration Rate (RSP)</string>
+    <string id="FldNotif">Notifications (NTF)</string>
+    <string id="FldBatDays">Battery in Days (DAY)</string>
+    <string id="FldRhr">Resting Heart Rate (RHR)</string>
+    <string id="FldOff">Off (Hidden)</string>
 </strings>
