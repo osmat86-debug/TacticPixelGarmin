@@ -38,7 +38,6 @@ class TacticPixelView extends WatchUi.WatchFace {
     // Step-progress stripes (top) and battery stripes (bottom): [y, x0, x1]
     private const TOP = [[14,135,184],[19,120,199],[24,110,209],[29,100,219],[34,90,229],[39,82,237],[44,75,244],[49,70,249]];
     private const BOT = [[304,135,184],[299,120,199],[294,110,209],[289,100,219],[284,90,229],[279,82,237],[274,75,244],[269,70,249]];
-    private const WEEK_BLOCKS = [0,19,40,59,79,100,119];
     private const DOW = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
 
     function initialize() {
@@ -192,9 +191,29 @@ class TacticPixelView extends WatchUi.WatchFace {
         }
     }
 
-    private function small(dc as Graphics.Dc, str as String, x as Number, y as Number, align as Number) as Void {
-        var adv = (_w >= 280) ? 17 : SADV;
-        drawDots(dc, str, X(x), X(y), align, SC, SG, adv);
+    private function smallFit(dc as Graphics.Dc, str as String, vx as Number, vy as Number, align as Number, maxWVirtual as Number) as Void {
+        var chars = str.toCharArray();
+        var maxW = X(maxWVirtual);
+        var baseAdv = (_w >= 280) ? 17 : SADV;
+        var cell = SC;
+        var gap = SG;
+        var adv = baseAdv;
+
+        if (textWidth(chars, cell, gap, adv) > maxW) {
+            cell = 2; gap = 0; adv = 12;
+            if (textWidth(chars, cell, gap, adv) > maxW) {
+                cell = 2; gap = 0; adv = 11;
+                if (textWidth(chars, cell, gap, adv) > maxW) {
+                    cell = 1; gap = 1; adv = 10;
+                    if (textWidth(chars, cell, gap, adv) > maxW) {
+                        cell = 1; gap = 0; adv = 6;
+                    }
+                }
+            }
+        }
+        var h = 5 * (cell + gap) - gap;
+        var dy = (14 - h) / 2;
+        drawDots(dc, str, X(vx), X(vy) + dy, align, cell, gap, adv);
     }
 
     // ---------- micro 3x5 pixel text & badges ----------
@@ -252,7 +271,7 @@ class TacticPixelView extends WatchUi.WatchFace {
     private function drawScrew(dc as Graphics.Dc, x as Number, y as Number) as Void {
         var px = X(x);
         var py = X(y);
-        var r = X(8);
+        var r = X(7);
         dc.setColor(_fgColor, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(px, py, r);
         dc.setColor(_bgColor, Graphics.COLOR_TRANSPARENT);
@@ -267,17 +286,17 @@ class TacticPixelView extends WatchUi.WatchFace {
         // 4 corner screws
         drawScrew(dc, 50, 68);
         drawScrew(dc, 270, 68);
-        drawScrew(dc, 50, 255);
-        drawScrew(dc, 270, 255);
+        drawScrew(dc, 44, 248);
+        drawScrew(dc, 276, 248);
 
         // Date header labels adapting to selected date format
         dc.setColor(_fgColor, Graphics.COLOR_TRANSPARENT);
         if (_dateFormat == 0) {
-            drawMicro(dc, "MONTH  DATE", X(128), X(64), 2, 1);
+            drawMicro(dc, "MONTH  DATE", X(127), X(64), 2, 1);
         } else if (_dateFormat == 3) {
-            drawMicro(dc, "YY/MM/DD", X(128), X(64), 2, 1);
+            drawMicro(dc, "YY/MM/DD", X(127), X(64), 2, 1);
         } else {
-            drawMicro(dc, "DATE  MONTH", X(128), X(64), 2, 1);
+            drawMicro(dc, "DATE  MONTH", X(127), X(64), 2, 1);
         }
         drawMicro(dc, "WEEK DAY", X(218), X(64), 2, 1);
 
@@ -341,7 +360,7 @@ class TacticPixelView extends WatchUi.WatchFace {
         dc.fillRectangle(cx, X(171) + 1, 6, 6);
         dc.setColor(_fgColor, Graphics.COLOR_TRANSPARENT);
         if (_awake) {
-            small(dc, clock.sec.format("%02d"), 273, 160, 0);
+            smallFit(dc, clock.sec.format("%02d"), 273, 160, 0, 38);
         }
 
         // --- date ---
@@ -360,24 +379,24 @@ class TacticPixelView extends WatchUi.WatchFace {
         } else {
             dateStr = year.format("%02d") + "/" + month.format("%02d") + "/" + day.format("%02d");
         }
-        small(dc, dateStr, 128, 83, 2);
-        small(dc, DOW[dow - 1] as String, 190, 83, 0);
+        smallFit(dc, dateStr, 127, 83, 2, 108);
+        smallFit(dc, DOW[dow - 1] as String, 190, 83, 0, 62);
 
-        // week blocks: Monday = 1 block ... Sunday = 7
+        // week blocks: Monday = 1 block ... Sunday = 7 (strictly inside x=106..214)
         var wd = (dow == 1) ? 7 : dow - 1;
-        var bw = X(16);
+        var bw = X(12);
         for (var i = 0; i < 7; i++) {
             dc.setColor(i < wd ? _accentColor : _dimColor, Graphics.COLOR_TRANSPARENT);
-            dc.fillRectangle(X(93 + WEEK_BLOCKS[i]), X(114), bw, 6);
+            dc.fillRectangle(X(106 + i * 16), X(114), bw, 6);
         }
 
-        // --- 6 configurable data slots: [bx, by, vx, vy, align] ---
-        drawSlot(dc, _slots[0], act, stats, settings, [56, 91, 82, 108, 1]);
-        drawSlot(dc, _slots[1], act, stats, settings, [263, 91, 290, 109, 1]);
-        drawSlot(dc, _slots[2], act, stats, settings, [55, 219, 76, 213, 0]);
-        drawSlot(dc, _slots[3], act, stats, settings, [166, 219, 190, 213, 0]);
-        drawSlot(dc, _slots[4], act, stats, settings, [78, 249, 98, 243, 0]);
-        drawSlot(dc, _slots[5], act, stats, settings, [164, 249, 184, 243, 0]);
+        // --- 6 configurable data slots: [bx, by, vx, vy, align, maxWVirtual] ---
+        drawSlot(dc, _slots[0], act, stats, settings, [52, 91, 98, 108, 1, 80]);
+        drawSlot(dc, _slots[1], act, stats, settings, [268, 91, 222, 108, 0, 80]);
+        drawSlot(dc, _slots[2], act, stats, settings, [46, 219, 64, 213, 0, 90]);
+        drawSlot(dc, _slots[3], act, stats, settings, [174, 219, 192, 213, 0, 96]);
+        drawSlot(dc, _slots[4], act, stats, settings, [74, 249, 92, 243, 0, 66]);
+        drawSlot(dc, _slots[5], act, stats, settings, [174, 249, 192, 243, 0, 66]);
     }
 
     private function drawSlot(dc as Graphics.Dc, fieldId as Number, act as ActivityMonitor.Info,
@@ -391,7 +410,7 @@ class TacticPixelView extends WatchUi.WatchFace {
             drawBadge(dc, label, X(cfg[0]), X(cfg[1]), true);
         }
         dc.setColor(_fgColor, Graphics.COLOR_TRANSPARENT);
-        small(dc, val, cfg[2], cfg[3], cfg[4]);
+        smallFit(dc, val, cfg[2], cfg[3], cfg[4], cfg[5]);
     }
 
     private function drawStripes(dc as Graphics.Dc, rows as Array<Array<Number> >, lit as Number) as Void {
